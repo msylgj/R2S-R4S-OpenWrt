@@ -9,11 +9,11 @@ sed -i 's/Os/O2/g' include/target.mk
 ./scripts/feeds install -a
 
 ### 必要的 Patches ###
-# 替换原有的 luci-app-dae 和 dae 使用kdae
-git clone -b kix --single-branch --depth 1 https://github.com/QiuSimons/luci-app-dae.git kdae
-rm -rf feeds/luci/applications/luci-app-dae
+# 使用 kdae 和 doona 面板
+git clone -b master --single-branch --depth 1 https://github.com/QiuSimons/luci-app-daeuniverse.git kdae
+rm -rf feeds/luci/applications/luci-app-daeuniverse
 rm -rf feeds/packages/net/dae
-cp -rf kdae/luci-app-dae feeds/luci/applications/luci-app-dae
+cp -rf kdae/luci-app-daeuniverse feeds/luci/applications/luci-app-daeuniverse
 cp -rf kdae/dae feeds/packages/net/dae
 rm -rf kdae
 
