@@ -11,10 +11,10 @@ sed -i 's/Os/O2/g' include/target.mk
 ### 必要的 Patches ###
 # 使用 kdae 和 doona 面板
 git clone -b master --single-branch --depth 1 https://github.com/QiuSimons/luci-app-daeuniverse.git kdae
-rm -rf feeds/luci/applications/luci-app-daeuniverse
 rm -rf feeds/packages/net/dae
 cp -rf kdae/luci-app-daeuniverse feeds/luci/applications/luci-app-daeuniverse
 cp -rf kdae/dae feeds/packages/net/dae
+ln -sf ../../../feeds/luci/applications/luci-app-daeuniverse ./package/feeds/luci/luci-app-daeuniverse
 rm -rf kdae
 
 ### 获取额外的 LuCI 应用、主题 ###
@@ -31,11 +31,10 @@ rm -rf nikki
 # OpenWrt-Add start
 git clone -b master --single-branch --depth 1 https://github.com/QiuSimons/OpenWrt-Add.git OpenWrt-Add
 # Add luci-app-bandix based on ebpf
-cp -rf OpenWrt-Add/luci-app-bandix/luci-app-bandix feeds/luci/applications/luci-app-bandix
-cp -rf OpenWrt-Add/openwrt-bandix/openwrt-bandix feeds/packages/net/openwrt-bandix
+cp -rf OpenWrt-Add/apps/luci-app-bandix/luci-app-bandix feeds/luci/applications/luci-app-bandix
+cp -rf OpenWrt-Add/apps/openwrt-bandix/openwrt-bandix feeds/packages/net/openwrt-bandix
 ln -sf ../../../feeds/luci/applications/luci-app-bandix ./package/feeds/luci/luci-app-bandix
 ln -sf ../../../feeds/packages/net/openwrt-bandix ./package/feeds/packages/openwrt-bandix
-
 rm -rf OpenWrt-Add
 # OpenWrt-Add end
 
